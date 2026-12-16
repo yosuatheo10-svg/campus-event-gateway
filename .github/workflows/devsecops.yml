@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Trivy Filesystem & Misconfig Audit
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         env:
           TRIVY_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-db:2
           TRIVY_JAVA_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-java-db:1
@@ -74,7 +74,7 @@ jobs:
       # Langkah pelaporan: hanya membuat SARIF untuk dasbor GitHub (exit-code 0 DISENGAJA,
       # karena gerbang pemblokir ada di langkah JSON di bawahnya).
       - name: Generate SARIF Report (reporting only)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         env:
           TRIVY_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-db:2
           TRIVY_JAVA_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-java-db:1
@@ -89,7 +89,7 @@ jobs:
 
       # GERBANG UTAMA: gagal (exit code 1) bila ada CVE HIGH/CRITICAL
       - name: Trivy Image Gate (HIGH,CRITICAL => exit 1)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         env:
           TRIVY_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-db:2
           TRIVY_JAVA_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-java-db:1
