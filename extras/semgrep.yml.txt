@@ -1,0 +1,31 @@
+# Salin isi ke .github/workflows/semgrep.yml pada Latihan Mandiri #2
+name: Gate 2b - Semgrep SAST
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  semgrep-sast-gate:
+    name: Gate 2b - SAST (Semgrep)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep scan (fail on findings)
+        run: semgrep scan --config p/python --config p/security-audit --error --sarif --output semgrep.sarif --json-output semgrep.json .
+      - name: Archive Semgrep reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-audit-artifacts
+          path: |
+            semgrep.sarif
+            semgrep.json

@@ -1,0 +1,7 @@
+# Tempel ke BAGIAN BAWAH app/main.py pada cabang test/semgrep-shell-injection
+# (di baris import atas, tambahkan: import subprocess)
+@app.get("/api/ping")
+def ping(host: str):
+    # SENGAJA RENTAN: shell=True + input pengguna => command injection
+    out = subprocess.Popen(f"ping -c 1 {host}", shell=True, stdout=subprocess.PIPE)
+    return {"result": out.communicate()[0].decode()}
