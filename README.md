@@ -2,7 +2,7 @@
 
 ## 1. Identitas Praktikan & Repositori Audit
 - **Nama Lengkap & NIM Praktikan** : Yosua Theo Fraktus Michael Jagga Wali & 42430006
-- **Tautan Repositori GitHub DevSecOps** : https://github.com/[USERNAME]/campus-event-gateway
+- **Tautan Repositori GitHub DevSecOps** : https://github.com/yosuatheo10-svg/campus-event-gateway
 - **Daftar Instrumen Security Gate** : Gitleaks v8, Trivy FS/Image, dan Semgrep SAST
 
 ## 2. Analisis Konseptual DevSecOps & Troubleshooting
