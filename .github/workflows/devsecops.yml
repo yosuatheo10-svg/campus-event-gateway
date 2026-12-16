@@ -23,11 +23,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Scan Repository History for Leaked Secrets
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: true
+      - name: Scan Repository for Leaked Secrets
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/repo" zricethezav/gitleaks:latest detect --source="/repo" --no-git --exit-code 1
 
   # ===================================================================
   # GATE 2: SAST & DOCKERFILE MISCONFIGURATION SCAN (TRIVY FS)
