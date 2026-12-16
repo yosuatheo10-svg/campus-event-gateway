@@ -1,7 +1,7 @@
 # Laporan Praktikum Modul 6 (Pertemuan 12) – Lab 7: DevSecOps Security Scanning Gates
 
 ## 1. Identitas Praktikan & Repositori Audit
-- **Nama Lengkap & NIM Praktikan** : [ISI NAMA & NIM]
+- **Nama Lengkap & NIM Praktikan** : Yosua Theo Fraktus Michael Jagga Wali & 42430006
 - **Tautan Repositori GitHub DevSecOps** : https://github.com/[USERNAME]/campus-event-gateway
 - **Daftar Instrumen Security Gate** : Gitleaks v8, Trivy FS/Image, dan Semgrep SAST
 
